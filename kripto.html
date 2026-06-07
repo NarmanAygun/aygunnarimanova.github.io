@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Криптография и защита данных</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI,Tahoma,Geneva,Verdana,sans-serif;
+}
+
+body{
+    background:#0d1117;
+    color:#ffffff;
+    line-height:1.8;
+}
+
+header{
+    background:linear-gradient(135deg,#0f172a,#1e293b);
+    padding:80px 20px;
+    text-align:center;
+}
+
+header h1{
+    font-size:3rem;
+    margin-bottom:20px;
+    color:#38bdf8;
+}
+
+header p{
+    max-width:900px;
+    margin:auto;
+    font-size:1.1rem;
+}
+
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:auto;
+    padding:40px 0;
+}
+
+section{
+    margin-bottom:50px;
+}
+
+.section-title{
+    font-size:2rem;
+    color:#38bdf8;
+    margin-bottom:20px;
+    border-left:5px solid #38bdf8;
+    padding-left:15px;
+}
+
+.card{
+    background:#161b22;
+    padding:25px;
+    border-radius:15px;
+    margin-bottom:20px;
+    box-shadow:0 0 20px rgba(0,0,0,0.4);
+}
+
+.card h3{
+    color:#60a5fa;
+    margin-bottom:15px;
+}
+
+ul{
+    margin-left:25px;
+}
+
+li{
+    margin-bottom:10px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:20px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+
+table th{
+    background:#2563eb;
+    color:white;
+}
+
+table td, table th{
+    border:1px solid #334155;
+    padding:15px;
+    text-align:left;
+}
+
+.highlight{
+    background:#1e293b;
+    padding:20px;
+    border-left:5px solid #38bdf8;
+    border-radius:10px;
+}
+
+footer{
+    background:#020617;
+    text-align:center;
+    padding:30px;
+    color:#94a3b8;
+}
+
+.code{
+    background:#000;
+    color:#00ff88;
+    padding:15px;
+    border-radius:10px;
+    overflow:auto;
+    margin-top:15px;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Криптография и защита данных</h1>
+    <p>
+        Полное руководство по криптографии, шифрованию, хешированию,
+        цифровым подписям, SSL/TLS и современным методам защиты информации.
+    </p>
+</header>
+
+<div class="container">
+
+<section>
+<h2 class="section-title">Что такое криптография?</h2>
+
+<div class="card">
+<p>
+Криптография (от греч. kryptós — «тайный» и grapho — «пишу») —
+наука о методах преобразования информации для обеспечения её
+конфиденциальности, целостности, аутентификации и невозможности отказа от авторства.
+Сегодня криптография является фундаментом информационной безопасности.
+</p>
+</div>
+
+<div class="card">
+<h3>Основные цели криптографии</h3>
+<ul>
+<li><strong>Конфиденциальность</strong> — защита данных от несанкционированного доступа.</li>
+<li><strong>Целостность</strong> — гарантия отсутствия изменений данных.</li>
+<li><strong>Аутентификация</strong> — подтверждение личности пользователя.</li>
+<li><strong>Неотказуемость</strong> — невозможность отрицания факта отправки данных.</li>
+</ul>
+</div>
+</section>
+
+<section>
+<h2 class="section-title">Ключевые термины</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>Шифрование</h3>
+<p>Преобразование открытого текста в зашифрованный вид.</p>
+</div>
+
+<div class="card">
+<h3>Дешифрование</h3>
+<p>Обратное преобразование шифротекста в исходный текст.</p>
+</div>
+
+<div class="card">
+<h3>Ключ</h3>
+<p>Секретная информация, используемая алгоритмом шифрования.</p>
+</div>
+
+<div class="card">
+<h3>Хеш-функция</h3>
+<p>Создает уникальный цифровой отпечаток данных.</p>
+</div>
+
+<div class="card">
+<h3>Алгоритм</h3>
+<p>Математический метод преобразования информации.</p>
+</div>
+
+<div class="card">
+<h3>Цифровая подпись</h3>
+<p>Подтверждает подлинность и целостность данных.</p>
+</div>
+
+</div>
+</section>
+
+<section>
+<h2 class="section-title">Симметричное шифрование</h2>
+
+<div class="card">
+<p>
+Для шифрования и дешифрования используется один и тот же ключ.
+Метод отличается высокой скоростью и широко применяется
+для защиты больших объёмов данных.
+</p>
+
+<h3>Преимущества</h3>
+<ul>
+<li>Высокая скорость.</li>
+<li>Низкая нагрузка на систему.</li>
+<li>Подходит для больших данных.</li>
+</ul>
+
+<h3>Недостатки</h3>
+<ul>
+<li>Проблема безопасной передачи ключа.</li>
+<li>Компрометация ключа раскрывает данные.</li>
+</ul>
+
+<h3>Алгоритмы</h3>
+<ul>
+<li>AES</li>
+<li>DES</li>
+<li>3DES</li>
+<li>ГОСТ 34.12-2018</li>
+</ul>
+</div>
+</section>
+
+<section>
+<h2 class="section-title">Асимметричное шифрование</h2>
+
+<div class="card">
+<p>
+Использует пару ключей:
+открытый (Public Key) и закрытый (Private Key).
+Открытый ключ доступен всем,
+а закрытый хранится в секрете.
+</p>
+
+<h3>Преимущества</h3>
+<ul>
+<li>Безопасный обмен ключами.</li>
+<li>Поддержка цифровых подписей.</li>
+<li>Высокий уровень защиты.</li>
+</ul>
+
+<h3>Алгоритмы</h3>
+<ul>
+<li>RSA</li>
+<li>ECC</li>
+<li>ElGamal</li>
+</ul>
+</div>
+</section>
+
+<section>
+<h2 class="section-title">Хеш-функции</h2>
+
+<div class="card">
+<p>
+Хеш-функции преобразуют данные произвольной длины
+в строку фиксированного размера.
+Полученный результат называется хешем.
+</p>
+
+<div class="code">
+Пароль: Password123
+
+SHA-256:
+ef92b778bafe771e89245b89ecbc08a44a4e166c06659911881f383d4473e94f
+</div>
+
+<h3>Применение</h3>
+<ul>
+<li>Хранение паролей.</li>
+<li>Проверка целостности файлов.</li>
+<li>Цифровые подписи.</li>
+<li>Блокчейн.</li>
+</ul>
+</div>
+</section>
+
+<section>
+<h2 class="section-title">Гибридные системы и TLS/SSL</h2>
+
+<div class="card">
+<p>
+Гибридные системы сочетают преимущества симметричного
+и асимметричного шифрования.
+Самый известный пример — HTTPS (TLS/SSL).
+</p>
+
+<ul>
+<li>RSA или ECC используются для обмена ключами.</li>
+<li>AES используется для шифрования трафика.</li>
+<li>Обеспечивается защита веб-сайтов и платежей.</li>
+</ul>
+</div>
+</section>
+
+<section>
+<h2 class="section-title">Краткая история криптографии</h2>
+
+<div class="card">
+<ul>
+<li>1900 г. до н.э. — древнеегипетские тайнописи.</li>
+<li>Спарта — использование скиталы.</li>
+<li>Шифр Цезаря - один из простейших и древнейших методов шифрования, названный в честь римского императора Гая Юлия Цезаря, который, по некоторым данным, использовал его для секретной переписки. Принцип работы.
+Основная идея — замена каждой буквы исходного текста на букву, расположенную на фиксированное число позиций дальше по алфавиту. Сдвиг может быть как положительным (вправо), так и отрицательным (влево).Пример: при сдвиге на 3 позиции буква «А» заменяется на «Г», «Б» — на «Д» и так далее. Если сдвиг происходит влево, буквы сдвигаются в обратном порядке.Дешифровка производится обратным сдвигом. 
+Математически шифрование можно выразить формулой модульной арифметики, если сопоставить каждому символу алфавита его порядковый номер (нумеруя с 0): y = (x + k) mod n, где x — символ открытого текста, y — символ шифрованного текста, n — мощность алфавита, k — сдвиг.</li>
+<li>Шифр Виженера.</li>
+<li>Машина «Энигма» во Второй мировой войне.</li>
+<li>Появление RSA и AES.</li>
+<li>Развитие постквантовой криптографии.</li>
+</ul>
+</div>
+</section>
+
+<section>
+<h2 class="section-title">Где применяется криптография?</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>Интернет</h3>
+<p>HTTPS, TLS/SSL, защита сайтов.</p>
+</div>
+
+<div class="card">
+<h3>Банки</h3>
+<p>Онлайн-платежи и банковские операции.</p>
+</div>
+
+<div class="card">
+<h3>Мессенджеры</h3>
+<p>WhatsApp, Signal, Telegram.</p>
+</div>
+
+<div class="card">
+<h3>Блокчейн</h3>
+<p>Bitcoin, Ethereum и криптовалюты.</p>
+</div>
+
+<div class="card">
+<h3>Государственные системы</h3>
+<p>Электронные паспорта и цифровые сервисы.</p>
+</div>
+
+<div class="card">
+<h3>Защита данных</h3>
+<p>BitLocker, FileVault и облачные сервисы.</p>
+</div>
+
+</div>
+</section>
+
+<section>
+<h2 class="section-title">Сравнение алгоритмов</h2>
+
+<table>
+<tr>
+<th>Алгоритм</th>
+<th>Тип</th>
+<th>Безопасность</th>
+<th>Скорость</th>
+</tr>
+
+<tr>
+<td>AES-256</td>
+<td>Симметричный</td>
+<td>Очень высокая</td>
+<td>Очень высокая</td>
+</tr>
+
+<tr>
+<td>RSA-2048</td>
+<td>Асимметричный</td>
+<td>Высокая</td>
+<td>Средняя</td>
+</tr>
+
+<tr>
+<td>ECC</td>
+<td>Асимметричный</td>
+<td>Очень высокая</td>
+<td>Высокая</td>
+</tr>
+
+<tr>
+<td>SHA-256</td>
+<td>Хеширование</td>
+<td>Высокая</td>
+<td>Очень высокая</td>
+</tr>
+
+</table>
+</section>
+
+<section>
+<h2 class="section-title">Постквантовая криптография</h2>
+
+<div class="highlight">
+<p>
+Квантовые компьютеры способны значительно ускорить взлом
+современных асимметричных алгоритмов.
+Поэтому создаются постквантовые криптосистемы,
+устойчивые к квантовым атакам.
+Основные направления включают криптографию на решётках,
+кодах коррекции ошибок и многомерных уравнениях.
+</p>
+</div>
+</section>
+
+</div>
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Учебный портал по криптографии</title>
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:#0b1020;color:#fff;line-height:1.7}
+header{padding:60px;text-align:center;background:linear-gradient(135deg,#0f172a,#1e3a8a)}
+nav{position:sticky;top:0;background:#111827;padding:10px;text-align:center}
+nav a{color:#60a5fa;margin:0 10px;text-decoration:none}
+section{padding:40px;max-width:1200px;margin:auto}
+.card{background:#111827;padding:20px;border-radius:12px;margin:15px 0}
+h1,h2{color:#60a5fa}
+input,button,textarea{padding:10px;margin:5px}
+footer{text-align:center;padding:30px;background:#111827}
+</style>
+</head>
+<body>
+<header>
+<h1>Криптография и защита данных</h1>
+<p>Полноценный учебный портал по основам криптографии, шифрования, TLS, цифровой подписи и блокчейна.</p>
+</header>
+
+<nav>
+<a href="#intro">Введение</a>
+<a href="#symmetric">Симметричное</a>
+<a href="#asymmetric">Асимметричное</a>
+<a href="#hash">Хеширование</a>
+<a href="#tls">TLS</a>
+<a href="#labs">Лабораторные</a>
+</nav>
+
+<section id="intro">
+<h2>Что такое криптография</h2>
+<div class="card">
+Криптография — наука о защите информации. Основные цели: конфиденциальность, целостность, аутентификация и неотказуемость.
+</div>
+<div class="card">
+<h3>История</h3>
+От шифра Цезаря и Энигмы до AES, RSA и постквантовой криптографии.
+</div>
+</section>
+
+<section id="symmetric">
+<h2>Симметричное шифрование</h2>
+<div class="card">
+AES использует один и тот же ключ для шифрования и дешифрования. Отличается высокой скоростью и используется в VPN, HTTPS и системах хранения данных.
+</div>
+</section>
+
+<section id="asymmetric">
+<h2>Асимметричное шифрование</h2>
+<div class="card">
+RSA и ECC используют пару ключей: открытый и закрытый. Применяются для цифровой подписи и обмена ключами.
+</div>
+</section>
+
+<section id="hash">
+<h2>Хеширование</h2>
+<div class="card">
+SHA‑256 создает цифровой отпечаток данных фиксированной длины.
+</div>
+
+<h3>Демонстрация SHA‑256 (упрощённая)</h3>
+<input id="hashInput" placeholder="Введите текст">
+<button onclick="makeHash()">Сгенерировать</button>
+<p id="hashResult"></p>
+</section>
+
+<section id="tls">
+<h2>TLS / SSL</h2>
+<div class="card">
+Client Hello → Server Hello → Сертификат → Обмен ключами → Защищённый канал.
+</div>
+</section>
+
+<section id="labs">
+<h2>Лабораторная работа: Шифр Цезаря</h2>
+<input id="caesarText" placeholder="Введите текст">
+<input id="shift" type="number" value="3">
+<button onclick="caesar()">Зашифровать</button>
+<p id="caesarResult"></p>
+
+<h2>Тест</h2>
+<div class="card">
+<p>Что такое AES?</p>
+<button onclick="alert('Верно! AES — алгоритм симметричного шифрования.')">Алгоритм симметричного шифрования</button>
+<button onclick="alert('Неверно')">Хеш-функция</button>
+</div>
+</section>
+
+<footer>
+Учебный портал по криптографии © 2026
+</footer>
+
+<script>
+async function makeHash(){
+ const text=document.getElementById('hashInput').value;
+ const enc=new TextEncoder().encode(text);
+ const buf=await crypto.subtle.digest('SHA-256',enc);
+ const arr=Array.from(new Uint8Array(buf));
+ document.getElementById('hashResult').innerText=arr.map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+
+function caesar(){
+ let text=document.getElementById('caesarText').value;
+ let shift=parseInt(document.getElementById('shift').value)||3;
+ let out='';
+ for(let c of text){
+   let code=c.charCodeAt(0);
+   out+=String.fromCharCode(code+shift);
+ }
+ document.getElementById('caesarResult').innerText=out;
+}
+</script>
+</body>
+</html>
+
+<footer>
+© 2026 | Криптография и защита данных | Cyber Security Project
+</footer>
+<footer style="text-align:center;padding:30px;background:#111827;color:white;">
+
+    © 2026 | Учебный портал по криптографии
+
+    <br><br>
+
+    👩‍💻 Автор:
+    <a href="https://www.linkedin.com/in/%D0%B0%D0%B9%D0%B3%D1%8E%D0%BD%D1%8C-%D0%BD%D0%B0%D1%80%D0%B8%D0%BC%D0%B0%D0%BD%D0%BE%D0%B2%D0%B0-236671203"
+       target="_blank"
+       style="color:#0A66C2;font-size:18px;font-weight:bold;text-decoration:none;">
+       Айгюнь Нариманова
+    </a>
+
+</footer>
+</body>
+</html>
